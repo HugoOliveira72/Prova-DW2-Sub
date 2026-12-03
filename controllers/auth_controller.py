@@ -3,7 +3,7 @@
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask import session
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 from models.usuario import Usuario
 from dao.usuario_dao import UsuarioDAO
 
@@ -29,6 +29,9 @@ def login():
 @auth_bp.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
     if request.method == "POST":
+
+        senha = request.form["senha"]
+
         if UsuarioDAO.buscar_por_email(request.form["email"]):
             flash("Ja existe uma conta com este e-mail.")
             return render_template("cadastro.html")
@@ -36,7 +39,7 @@ def cadastro():
         usuario = Usuario(
             nome=request.form["nome"],
             email=request.form["email"],
-            senha_hash=request.form["senha"]
+            senha_hash=generate_password_hash(senha),
         )
         UsuarioDAO.salvar(usuario)
         flash("Conta criada. Faca login para continuar.")
