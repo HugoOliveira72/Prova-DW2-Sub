@@ -14,6 +14,11 @@ oficina_bp = Blueprint("oficina", __name__)
 # sistema. Escreva aqui a protecao, em um ponto so.
 # =====================================================================
 
+@oficina_bp.before_request
+def exigir_login():
+    if 'usuario_id' not in session:
+        flash("Você precisa estar logado para acessar esta página.")
+        return redirect(url_for('auth.login'))
 
 # Listagem (GET) e cadastro (POST) na mesma rota
 @oficina_bp.route("/", methods=["GET", "POST"])
