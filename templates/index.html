@@ -25,22 +25,27 @@
          - havendo registros, a contagem, no formato:  N registro(s).
          - nao havendo nenhum, a frase:  Nenhuma oficina cadastrada.
        ================================================================== -->
+  {% if oficinas %}
+    <p class="contagem">{{ oficinas|length }} oficinas cadastradas.</p>
 
-  <ul id="lista">
-    {% for item in oficinas %}
-      <li>
-        <strong>{{ item.titulo }}</strong>
-        — {{ item.instrutor }}
-        — {{ item.vagas }}
+    <ul id="lista">
+      {% for item in oficinas %}
+        <li>
+          <strong>{{ item.titulo }}</strong>
+          — {{ item.instrutor }}
+          — {{ item.vagas }}
 
-        <a href="{{ url_for('oficina.editar', id=item.id) }}">editar</a>
+          <a href="{{ url_for('oficina.editar', id=item.id) }}">editar</a>
 
-        <form method="post" action="{{ url_for('oficina.excluir', id=item.id) }}">
-          <button type="submit">excluir</button>
-        </form>
-      </li>
-    {% endfor %}
-  </ul>
+          <form method="post" action="{{ url_for('oficina.excluir', id=item.id) }}">
+            <button type="submit">excluir</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="contagem">Nenhuma oficina cadastrada.</p>
+  {% endif %}
 
   <p class="escopos">
     Consultas nesta sessão: <strong id="contador">{{ session["consultas"] }}</strong>
