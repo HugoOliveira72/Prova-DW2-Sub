@@ -46,7 +46,15 @@ def editar(id):
     # O formulario de edicao e enviado para esta rota por POST, mas nada
     # e gravado. Trate aqui o envio: grave a alteracao e volte a listagem.
     # =================================================================
-
+    if request.method == 'POST':
+        OficinaDAO.atualizar(
+                oficina,
+                titulo=request.form["titulo"],
+                instrutor=request.form["instrutor"],
+                vagas=request.form["vagas"],
+            )
+            
+        return redirect(url_for("oficina.index"))
     return render_template("editar.html", oficina=oficina)
 
 
