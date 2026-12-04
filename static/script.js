@@ -33,9 +33,7 @@ function desenharLista(dados) {
 
 
 if (botaoAtualizar && lista) {
-
   botaoAtualizar.addEventListener("click", function () {
-
     // ===== ITEM 8 ===================================================
     // Ao clicar no botao, peca a lista a API, no endereco
     // /api/oficinas, e redesenhe a lista da pagina com o que chegar,
@@ -43,6 +41,33 @@ if (botaoAtualizar && lista) {
     // Se nao for possivel falar com o servidor, avise na tela.
     // ================================================================
 
-  });
+    // evento.preventDefault();         // o navegador NAO envia
+    var dados = {
+      titulo: document.getElementById("titulo").value,
+      instrutor: document.getElementById("instrutor").value,
+      vagas: document.getElementById("vagas").value
+    };
 
+    fetch("/api/oficinas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados)
+    })
+      .then(function (resposta) {
+        if (resposta.ok) {
+          resposta.json().then(function (criado) {
+            desenharLista(criado);
+            formulario.reset();
+            mostrarAviso("Evento cadastrado sem recarregar a pagina.");
+          });
+        } else {
+          resposta.json().then(function (corpo) {
+            mostrarAviso(corpo.erro);
+          });
+        }
+      })
+      .catch(function () {
+        mostrarAviso("Nao foi possivel falar com o servidor.");
+      });
+  });
 }

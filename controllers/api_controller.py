@@ -35,7 +35,7 @@ def listar():
 # Se o id nao existir, a resposta e 404 com {"erro": "Oficina nao encontrada."}.
 # =====================================================================
 
-@api_bp.route("oficinas/<int:id>", methods=["GET"])
+@api_bp.route("/oficinas/<int:id>", methods=["GET"])
 def obterRegistro(id):
     oficina = OficinaDAO.buscar_por_id(id)
 
