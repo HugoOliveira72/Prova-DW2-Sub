@@ -17,6 +17,8 @@ quando o usuário tenta acessar /api/oficinas sem estar logado, ocorre o erro 40
 
 ## R2 (Item 11)
 
-Status observado:
+Status observado: 405 
 
-Explicação:
+Explicação: Ao colocar /api/oficinas irá ocorrer um erro, pois não existe uma rota com put que tenha 
+/api/oficinas e sim um get, ou seja, os verbos estão errados. Ocasionando no erro.
+
